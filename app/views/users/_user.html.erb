@@ -5,8 +5,21 @@
   </div>
 
   <div>
+    <strong>Email:</strong>
+    <%= user.email %>
+  </div>
+
+  <div>
     <strong>Password:</strong>
     <%= user.password %>
+  </div>
+
+  <div>
+    <strong>Reviews:<br></strong>
+    <% user.reviews.each do |r| %>
+      <strong>Review for <%= r.game.name %><br></strong>
+      <%= r.text %><br>
+    <% end %>
   </div>
 
 </div>
