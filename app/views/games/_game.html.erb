@@ -9,4 +9,12 @@
     <%= game.description %>
   </div>
 
+  <div>
+    <strong>Reviews:<br></strong>
+    <% game.reviews.each do |r| %>
+      <strong><%= r.user.name %>'s Review<br></strong>
+      <%= r.text %><br>
+    <% end %>
+  </div>
+
 </div>
