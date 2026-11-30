@@ -4,6 +4,11 @@ class GamesController < ApplicationController
   # GET /games or /games.json
   def index
     @games = Game.all
+
+    ## Add other search modifers here. Make sure to modify index view.
+    if params[:search_by_name] && !params[:search_by_name].empty?
+      @games = @games.where("name like ?", "%#{params[:search_by_name]}%")
+    end
   end
 
   # GET /games/1 or /games/1.json
