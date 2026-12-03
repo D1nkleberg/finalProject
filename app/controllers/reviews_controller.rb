@@ -1,9 +1,10 @@
 class ReviewsController < ApplicationController
   before_action :set_review, only: %i[ show edit update destroy ]
+  before_action :set_game
 
   # GET /reviews or /reviews.json
   def index
-    @reviews = Review.all
+    @reviews = @game.reviews
   end
 
   # GET /reviews/1 or /reviews/1.json
@@ -58,6 +59,15 @@ class ReviewsController < ApplicationController
   end
 
   private
+
+    def set_game
+      @game = Game.find(params.expect(:game_id))
+    end
+
+    def set_user
+      @user = User.find(params.expect(:user_id))
+    end
+
     # Use callbacks to share common setup or constraints between actions.
     def set_review
       @review = Review.find(params.expect(:id))

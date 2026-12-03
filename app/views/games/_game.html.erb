@@ -1,8 +1,7 @@
 <div id="<%= dom_id game %>">
-  <div>
-    <strong>Name:</strong>
+  <h1 class="text-center">
     <%= game.name %>
-  </div>
+  </h1>
 
   <div>
     <strong>Description:</strong>
@@ -13,7 +12,7 @@
     <strong>Reviews:<br></strong>
     <% game.reviews.each do |r| %>
       <strong><%= r.user.name %>'s Review<br></strong>
-      <%= r.text %><br>
+      <%= render r, review: r %><br>
     <% end %>
   </div>
 

@@ -1,26 +1,14 @@
 <div id="<%= dom_id review %>">
   <div>
-    <strong>User:</strong>
-    <%= review.user_id %>
+    Review by: <strong><%= link_to review.user.name, @user, class: "blend-link" %></strong>
+    &nbsp;&nbsp;
+    <%= rating_stars %>
+    &nbsp;&nbsp;
+    <%= rating_heart %>
   </div>
-
-  <div>
-    <strong>Game:</strong>
-    <%= review.game_id %>
-  </div>
-
-  <div>
-    <strong>Rating:</strong>
-    <%= review.rating %>
-  </div>
-
-  <div>
-    <strong>Liked:</strong>
-    <%= review.liked %>
-  </div>
-
-  <div>
-    <strong>Review:</strong>
+  <br>
+  <div class='review-text'>
     <%= review.text %>
+  </div>
 
 </div>
