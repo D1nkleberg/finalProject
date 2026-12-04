@@ -33,7 +33,7 @@ feeling = ["LOVE", "HATE", "AM OKAY WITH", "AM ANGRY TOWARD", "AM JOYFILLED FOR"
     user_id: User.all.sample.id,
     game_id: Game.all.sample.id,
     text: "I #{feeling.sample} this game!",
-    rating: rand(1..10),
+    rating: [nil, rand(1..10)].sample,
     liked: [true, false].sample
   )
 end

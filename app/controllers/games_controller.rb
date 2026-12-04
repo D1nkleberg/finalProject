@@ -6,8 +6,8 @@ class GamesController < ApplicationController
     @games = Game.all
 
     ## Add other search modifers here. Make sure to modify index view.
-    if params[:search_by_name] && !params[:search_by_name].empty?
-      @games = @games.where("name like ?", "%#{params[:search_by_name]}%")
+    if params[:query] && !params[:query].empty?
+      @games = @games.where("name like ?", "%#{params[:query]}%")
     end
   end
 

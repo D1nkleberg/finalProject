@@ -1,0 +1,21 @@
+<nav class="navbar navbar-expand container">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">Test Name</a>
+    <div class="ms-auto collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link active" href="/games">Games</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="/users">Users</a>
+        </li>
+      </ul>
+      <%= form_with url: "/games", method: :get, class: "d-flex", role: "search" do |form| %>
+        <%# Add other search modifiers here. Make sure to modify index in controller. %>
+        <%= form.label :query, "&nbsp;".html_safe %>
+        <%= form.search_field :query, id: "search", class: "form-control me-2" %>
+        <%= form.button '<i class="bi bi-search"></i>'.html_safe, name: nil, type: "submit", class: "btn bg-transparent border-0" %>
+      <% end %>
+    </div>
+  </div>
+</nav>

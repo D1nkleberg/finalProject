@@ -3,15 +3,13 @@
     <%= game.name %>
   </h1>
 
-  <div>
-    <strong>Description:</strong>
+  <div class="text-center">
     <%= game.description %>
   </div>
 
   <div>
-    <strong>Reviews:<br></strong>
-    <% game.reviews.each do |r| %>
-      <strong><%= r.user.name %>'s Review<br></strong>
+    <% game.reviews.each_with_index do |r, i| %>
+      <%= i > 0 ? '<hr>'.html_safe : "" %>
       <%= render r, review: r %><br>
     <% end %>
   </div>

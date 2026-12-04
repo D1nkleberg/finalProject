@@ -13,6 +13,10 @@ body {
   background-color: #0B132B;
 }
 
+#search {
+  border-radius: 20px;
+}
+
 .blend-link {
   color: inherit;
   text-decoration: none;
