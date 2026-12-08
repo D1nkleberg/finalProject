@@ -5,12 +5,11 @@
 <h1>Users</h1>
 
 <div id="users">
-  <% @users.each do |user| %>
-    <%= render user %>
-    <p>
-      <%= link_to "Show this user", user %>
-    </p>
-  <% end %>
+  <div class="row row-cols-10 row-cols-md-10 g-4">
+    <% @users.each do |user| %>
+      <%= render "card", user: user %>
+    <% end %>
+  </div>
 </div>
 
 <%= link_to "New user", new_user_path %>
