@@ -22,6 +22,13 @@
   </div>
 
   <div>
+    <p>Current Icon</p>
+    <%= show_icon(user, "large") %>
+    <p>Update Icon</p>
+    <%= form.file_field :icon%>
+  </div>
+
+  <div>
     <%= form.submit %>
   </div>
 <% end %>

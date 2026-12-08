@@ -1,6 +1,6 @@
 <div id="<%= dom_id review %>">
   <div>
-    Review by: <strong><%= link_to review.user.name, @user, class: "blend-link" %></strong>
+    Review by: <strong><%= link_to review.user.name, review.user, class: "blend-link" %></strong>
     <%= rating_stars(review) %>
     <%= rating_heart(review) %>
   </div>

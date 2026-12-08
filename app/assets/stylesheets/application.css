@@ -21,3 +21,19 @@ body {
   color: inherit;
   text-decoration: none;
 }
+
+/* USER */
+.small-icon {
+  width: 20px;
+  font-size: 50px;
+}
+
+.medium-icon {
+  width: 50px;
+  font-size: 50px;
+}
+
+.large-icon {
+  width: 200px;
+  font-size: 200px;
+}
