@@ -10,7 +10,7 @@
   <div>
     <% game.reviews.each_with_index do |r, i| %>
       <%= i > 0 ? '<hr>'.html_safe : "" %>
-      <%= render r, review: r %><br>
+      <%= render r, review: r, source: "game" %><br>
     <% end %>
   </div>
 

@@ -1,16 +1,33 @@
+<!-- "source" WILL ONLY BE DEFINED IF PASSED THROUGH BY CLASS VIEW -->
+
 <% games.limit(5).each do |g| %>
   <div class="p-2 d-inline-block">
+
     <% if g.boxart.attached? %>
       <div class="position-relative">
         <%= image_tag g.boxart.variant(resize_to_limit: [400, 400]), class: "boxart" %>
-        <%= link_to "", g, class: "stretched-link" %>
+
+        <% if defined?(user) %>
+          <%= link_to "", game_review_path(g, g.reviews.find_by(user: user)), class: "stretched-link" %>
+        <% else %>
+          <%= link_to "", g, class: "stretched-link" %>
+        <% end %>
+
       </div>
+
     <% else %>
       <div class="d-flex flex-column position-relative justify-content-center align-items-center text-center boxart">
         <i class="bi bi-image"></i>
         <span class="mt-2"><%= g.name %></span>
-        <%= link_to "", g, class: "stretched-link" %>
+
+        <% if defined?(user) %>
+          <%= link_to "", game_review_path(g, g.reviews.find_by(user: user)), class: "stretched-link" %>
+        <% else %>
+          <%= link_to "", g, class: "stretched-link" %>
+        <% end %>
+
       </div>
+
     <% end %>
   </div>
 <% end %>

@@ -1,6 +1,17 @@
 <div id="<%= dom_id review %>">
-  <div>
-    Review by: <strong><%= link_to review.user.name, review.user, class: "blend-link" %></strong>
+  <div class="review-top">
+    <% if defined?(source) and source == "game" %>
+      Review by <strong><%= link_to review.user.name, review.user, class: "blend-link" %></strong>
+
+    <% elsif defined?(source) and source == "user" %>
+      Review of <strong><%= link_to review.game.name, review.game, class: "blend-link" %></strong>
+
+    <% else %>
+      Review by <strong><%= link_to review.user.name, review.user, class: "blend-link" %></strong>
+      and of <strong><%= link_to review.game.name, review.game, class: "blend-link" %></strong>
+
+    <% end %>
+    
     <%= rating_stars(review) %>
     <%= rating_heart(review) %>
   </div>

@@ -6,16 +6,24 @@
   &nbsp;
 
   <div>
-    <p>Favourite Games</p>
+    <p>Favourites</p>
     <div class="d-inline-flex flex-row justify-content-center mb-3 bg-secondary">
-      <%= render "games/miniview", games: user.games.where(reviews: {liked: true}) %>
+      <%= render "games/miniview", games: user.games.where(reviews: {liked: true}).order(created_at: :desc), user: user %>
+    </div>
+  </div>
+
+  <div>
+    <p>Recently Reviewed</p>
+    <div class="d-inline-flex flex-row justify-content-center mb-3 bg-secondary">
+      <%= render "games/miniview", games: user.games.order(created_at: :desc), user: user %>
     </div>
   </div>
     
   <div>
     <% user.reviews.each_with_index do |r, i| %>
       <%= i > 0 ? '<hr>'.html_safe : "" %>
-      <%= render r, review: r %><br>
+      <%= render r, review: r, source: "user" %>
+      <br>
     <% end %>
   </div>
 
