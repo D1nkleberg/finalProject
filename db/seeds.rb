@@ -17,7 +17,7 @@
 end
 
 # USERS
-10.times do |u|
+200.times do |u|
   u += 1
   User.create!(
     name: "Test User No. #{u}",
@@ -28,7 +28,7 @@ end
 
 # REVIEWS
 feeling = ["LOVE", "HATE", "AM OKAY WITH", "AM ANGRY TOWARD", "AM JOYFILLED FOR", "WANT TO EXPLODE BECAUSE OF"]
-50.times do
+300.times do
   Review.create!(
     user_id: User.all.sample.id,
     game_id: Game.all.sample.id,

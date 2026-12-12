@@ -2,10 +2,12 @@
 
 <% content_for :title, "Users" %>
 
-<h1>Users</h1>
+<h1 class="text-center" >Users</h1>
+&nbsp;
+&nbsp;
 
 <div id="users">
-  <div class="row row-cols-10 row-cols-md-10 g-4">
+  <div class="row row-cols-4 row-cols-md-6 g-4">
     <% @users.each do |user| %>
       <%= render "card", user: user %>
     <% end %>

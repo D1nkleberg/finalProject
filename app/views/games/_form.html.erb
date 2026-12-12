@@ -22,6 +22,13 @@
   </div>
 
   <div>
+    <p>Current Boxart</p>
+    <%= show_boxart(game) %>
+    <p>Update Boxart</p>
+    <%= form.file_field :boxart%>
+  </div>
+
+  <div>
     <%= form.submit %>
   </div>
 <% end %>
