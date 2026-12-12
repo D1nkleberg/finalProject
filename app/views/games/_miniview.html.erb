@@ -1,18 +1,16 @@
 <% games.limit(5).each do |g| %>
-  <% if g.boxart.attached? %>
-    <div class="p-2 d-inline-block">
-        <div class="position-relative">
-          <%= image_tag g.boxart.variant(resize_to_limit: [400, 400]), class: "boxart" %>
-          <%= link_to "", g, class: "stretched-link" %>
-        </div>
-    </div>
-  <% else %>
-    <div class="p-2 d-inline-block position-relative">
-      <div class="d-fle flex-column justify-content-center align-items-center text-center boxart">
+  <div class="p-2 d-inline-block">
+    <% if g.boxart.attached? %>
+      <div class="position-relative">
+        <%= image_tag g.boxart.variant(resize_to_limit: [400, 400]), class: "boxart" %>
+        <%= link_to "", g, class: "stretched-link" %>
+      </div>
+    <% else %>
+      <div class="d-flex flex-column position-relative justify-content-center align-items-center text-center boxart">
         <i class="bi bi-image"></i>
         <span class="mt-2"><%= g.name %></span>
         <%= link_to "", g, class: "stretched-link" %>
       </div>
-    </div>
-  <% end %>
+    <% end %>
+  </div>
 <% end %>
