@@ -6,6 +6,8 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable
   has_many :reviews
   has_many :games, through: :reviews
+  
+  validates :name, presence: true, uniqueness: { case_sensitive: false }
 
   has_one_attached :icon
 end
