@@ -1,12 +1,16 @@
 <div class= "col">
   <div class="card mb-3" style="max-width: 540px; height:200px;">
-    <div class="row g-0">
-      <div class="col-md-4">
-        <img src="..." class="img-fluid rounded-start" alt="...">
+    <div class="row g-0 h-100">
+      <div class="col-md-4 h-100">
+        <% if game.boxart.attached? %>
+          <%= image_tag game.boxart, class:"card-img-top object-fit-cover w-100 h-100" %>
+        <% else %>
+          ...
+        <% end %>
       </div>
       <div class="col-md-8">
         <div class="card-body">
-          <!-- PUT YEAR IN TITLE AS WELL-->
+          <!-- PUT YEAR, DEVELOPER IN TITLE AS WELL-->
           <h5 class="card-title"><strong><%= game.name %></strong></h5>
           <a><%= link_to "", game, class: "stretched-link" %></a>
           <p class="card-text"><%= game.description %></p>

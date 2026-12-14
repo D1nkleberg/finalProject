@@ -17,14 +17,20 @@
 end
 
 # USERS
-200.times do |u|
-  u += 1
-  User.create!(
+hashed_password = Devise::Encryptor.digest(User, "Pass1234")
+now = Time.current
+
+user = (1..200).map do |u|
+  {
     name: "Test User No. #{u}",
     email: "test#{u}@test.local",
-    password: "Pass1234"
-  )
+    encrypted_password: hashed_password,
+    created_at: now,
+    updated_at: now
+  }
 end
+
+User.insert_all!(user)
 
 # REVIEWS
 feeling = ["LOVE", "HATE", "AM OKAY WITH", "AM ANGRY TOWARD", "AM JOYFILLED FOR", "WANT TO EXPLODE BECAUSE OF"]

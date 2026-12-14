@@ -28,8 +28,13 @@
   </head>
 
   <body>
-    <%= render "shared/navbar" %>
+    <% unless devise_controller? %>
+      <%= render "shared/navbar" %>
+    <% end %>
     <main class="container">
+      <p style="color: green"><%= notice %></p>
+      <p style="color: red"><%= alert %></p>
+      
       <%= yield %>
     </main>
   </body>
