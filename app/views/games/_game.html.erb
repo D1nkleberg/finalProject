@@ -1,14 +1,25 @@
 <div id="<%= dom_id game %>">
-  <h1 class="text-center">
-    <%= game.name %>
-  </h1>
 
-  <div class="text-center">
-    <%= game.description %>
+  <div class="d-flex gap-4">
+    <div class="p-2"><%= show_boxart(game, "large", false) %></div>
+    <div class="p-3 w-50">
+      <h1><b><%= game.name %></b></h1>
+      <p><%= game.description %></p>
+      <p><small class="text-body-secondary">Rating: <%= game.rating %></small></p>
+    </div>
+    <div class="p-2 d-flex flex-column flex-fill">
+      <% if user_signed_in?%>
+        <h5 class="p-2"><b>Leave a review</b></h5>
+        <%= render "reviews/form", game: @game, review: @review || Review.new %>
+      <% else %>
+        <p class="p-2">Log in to leave a review</p>
+      <% end %>
+    </div>
   </div>
 
   <div>
-    <% game.reviews.each_with_index do |r, i| %>
+    <h1><br></h1>
+    <% game.reviews.order(created_at: :desc).each_with_index do |r, i| %>
       <%= i > 0 ? '<hr>'.html_safe : "" %>
       <%= render r, review: r, source: "game" %><br>
     <% end %>

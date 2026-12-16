@@ -3,7 +3,7 @@
     <div class="row g-0 h-100">
       <div class="col-md-4 h-100">
         <% if game.boxart.attached? %>
-          <%= image_tag game.boxart, class:"card-img-top object-fit-cover w-100 h-100" %>
+          <%= show_boxart(game, "medium", false, true) %>
         <% else %>
           ...
         <% end %>

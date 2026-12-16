@@ -22,16 +22,14 @@ class ReviewsController < ApplicationController
 
   # POST /reviews or /reviews.json
   def create
-    @review = Review.new(review_params)
+    @game = Game.find(params.expect(:game_id))
+    @review = @game.reviews.build(review_params)
+    @review.user = current_user
 
-    respond_to do |format|
-      if @review.save
-        format.html { redirect_to @review, notice: "Review was successfully created." }
-        format.json { render :show, status: :created, location: @review }
-      else
-        format.html { render :new, status: :unprocessable_content }
-        format.json { render json: @review.errors, status: :unprocessable_content }
-      end
+    if @review.save
+      redirect_to @game, notice: "Review Added! (get rid of?)"
+    else
+      render "games/show", status: :unprocessable_entity
     end
   end
 

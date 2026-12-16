@@ -26,7 +26,7 @@ body {
 .small-icon {
   width: 30px;
   height: 30px;
-  font-size: 20px;
+  font-size: 30px;
 }
 
 .medium-icon {
@@ -42,7 +42,22 @@ body {
 }
 
 /* GAME */
-.boxart {
+.small-boxart{
   height: 200px;
   aspect-ratio: 2/3;
+}
+
+.medium-boxart{
+  height: 200px;
+  aspect-ratio: 2/3;
+}
+
+.large-boxart{
+  height: 300px;
+  aspect-ratio: 2/3;
+}
+
+/* REVIEW */
+.review-controls-js{
+  font-size: 23px;
 }
